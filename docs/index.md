@@ -3,4 +3,11 @@ layout: default
 title: Yung-Chen Li
 ---
 
-I am a second year master student in Kyoto University. I study algebraic and complex geometry. My research focuses on moduli spaces and geometric invariant theory.
+## About Me
+
+I am a master student in mathematics at [Kyoto University](https://www.kyoto-u.ac.jp/en). 
+
+
+## Research Interests
+
+My research interests include **algebraic geometry** and **complex geometry**, particularly moduli theory.
