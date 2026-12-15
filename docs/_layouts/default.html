@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title | escape }}</title>
+  <meta name="description" content="{{ content | strip_html | strip_newlines | strip | escape }}">
+  <style>
+    /* 整體配色與字型 */
+    body {
+      margin: 0;
+      background: #fcfcfa;
+      color: #162442;
+      font-family: Georgia, "Times New Roman", serif;
+    }
+    /* 電腦版左側為文字，右側為幾何圖 */
+    main {
+      width: min(84%, 68rem);
+      min-height: 100vh;
+      min-height: 100svh;
+      margin: auto;
+      padding: 3rem 0;
+      box-sizing: border-box;
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: clamp(2rem, 6vw, 6rem);
+      align-items: center;
+      align-content: center;
+    }
+    h1 {
+      margin: 0;
+      font-family: "Iowan Old Style", Baskerville, "Times New Roman", serif;
+      font-size: clamp(3rem, 6.45vw, 5.5rem);
+      line-height: 1.1;
+      font-weight: 400;
+      letter-spacing: -0.045em;
+    }
+    h1::after {
+      content: "";
+      display: block;
+      width: 2.8rem;
+      height: 2px;
+      background: #3058bb;
+      margin: 1.5rem 0;
+    }
+    p {
+      margin: 0;
+      max-width: 43ch;
+      font-size: clamp(1.1rem, 1.6vw, 1.38rem);
+      line-height: 1.65;
+      color: #364664;
+      text-wrap: pretty;
+    }
+    p + p { margin-top: 1em; }
+    svg { display: block; width: 100%; }
+    /* 手機版改成上方文字、下方圖形 */
+    @media (max-width: 48rem) {
+      main { grid-template-columns: 1fr; max-width: 30rem; gap: 3rem; }
+      h1 { font-size: clamp(2.5rem, 13vw, 4.4rem); }
+      h1::after { margin: 1.25rem 0; }
+      svg { width: min(90%, 21rem); margin: auto; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <!-- 姓名取自 index.md 的 title，下方放入 Markdown 正文。 -->
+    <div>
+      <h1>{{ page.title | escape }}</h1>
+      {{ content }}
+    </div>
+
+    <!-- Jekyll 每次旋轉 5 度，畫出 72 個橢圓。 -->
+    <svg viewBox="-212 -185 424 370" aria-hidden="true" fill="none">
+      <g transform="rotate(-30) scale(1 .78)" stroke="#2854b3" stroke-width=".88">
+        {% for i in (0..71) %}
+          <ellipse cx="115" cy="0" rx="50" ry="114"
+                   transform="rotate({{ i | times: 5 }}) rotate(34 115 0)" />
+        {% endfor %}
+      </g>
+    </svg>
+  </main>
+</body>
+</html>
