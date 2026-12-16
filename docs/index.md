@@ -12,4 +12,4 @@ I am a master student in mathematics at [Kyoto University](https://www.kyoto-u.a
 
 My research interests include **algebraic geometry** and **complex geometry**, particularly moduli theory.
 
-[Research](/research/)
+
