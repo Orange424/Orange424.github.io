@@ -11,4 +11,4 @@ permalink: /research/
 - Moduli Theory
 - Geometric Invariant Theory
 
-[Back to Home](/)
+
