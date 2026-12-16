@@ -66,6 +66,11 @@
   <main>
     <!-- 姓名取自 index.md 的 title，下方放入 Markdown 正文。 -->
     <div>
+      <nav style="display: flex; gap: 24px; margin-bottom: 32px;">
+        <a href="/">Home</a>
+        <a href="/research/">Research</a>
+      </nav>
+
       <h1>{{ page.title | escape }}</h1>
       {{ content }}
     </div>
